@@ -18,13 +18,13 @@ This repo ships one skill, `SKILL.md`, plus an optional claim extractor in `scri
 - `examples/draft.md`: a sample draft for trying the skill and extractor. It contains deliberately unchecked claims; do not "fix" them.
 - `docs/social-preview.png`: GitHub social preview, 1280x640. A static image; replace it by uploading a new PNG in repo Settings too.
 - `.claude-plugin/marketplace.json`: single-plugin marketplace so `/plugin marketplace add conorbronsdon/fact-check` works.
-- `.claude-plugin/plugin.json`: Claude Code plugin manifest. Its `version` must match the `SKILL.md` frontmatter `version`.
+- `.claude-plugin/plugin.json`: Claude Code plugin manifest. Its `version` must match `metadata.version` in the `SKILL.md` frontmatter.
 
 ## Rules
 
 - Every new extractor pattern ships with a must-fire test and a must-not-fire test. Checked by review, not tooling.
 - Keep the extractor dependency-free and Python 3.9-compatible. CI runs 3.9 and 3.13 (`.github/workflows/ci.yml`).
-- Keep the SKILL.md frontmatter complete (name, description, version, license, compatibility, metadata). CI validates it with agent-skill-builder's `validate_skill.py --profile agentskills`.
+- Keep the SKILL.md frontmatter complete (name, description, license, compatibility, and metadata with a quoted `version`). CI validates it with agent-skill-builder's `validate_skill.py --profile agentskills`.
 - The skill flags and never edits the user's draft. Do not add a mode that rewrites claims.
 - A new verification rule should come with an eval draft that tests it (a planted error the rule should catch, and a true claim it must not flag).
 - When mutation-testing a script, set `PYTHONDONTWRITEBYTECODE=1`, or a same-size edit restored within the same second can leave a stale `.pyc` that runs the mutant.
