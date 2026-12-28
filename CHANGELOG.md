@@ -1,16 +1,21 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-28)
+
+First tagged release. It includes 0.1.0 and 0.1.1, which were never tagged.
+
+### New since 0.1.1
 
 - Add an optional quote checker that scans all text by default, reports explicit line exclusions, preserves material punctuation in verbatim matching, and surfaces ambiguous delimiters and repeated passages for review.
 - Report unescaped straight quotes nested inside straight quotes (and straight/curly mixtures) as one ambiguous span instead of checking a trailing fragment as `verbatim`; a stray closing straight quote no longer opens a pair (#13).
 - `extract_claims.py` exits 2 with an error on input that is not UTF-8 instead of crashing with a traceback, and skips front matter in files that start with a byte-order mark.
+- Move the skill version to `metadata.version` and quote the description, so the frontmatter passes the current Agent Skills validator.
 
-## 0.1.1 (unreleased)
+### From 0.1.1
 
 - Resolve the optional extractor from the installed skill directory when checking a draft in another project.
 
-## 0.1.0 (unreleased)
+### From 0.1.0
 
 - First public version: claim extraction in six buckets, internal-consistency pass, refute-first verification with a subagent brief, six verdicts (verified, self-reported, stale, unverified, incorrect, inconsistent), and a headline-first log.
 - A quote is two claims: attribution (the recording or transcript is the primary source) and content (it never proves the content is true).
