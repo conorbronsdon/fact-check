@@ -1,0 +1,27 @@
+{
+  "draft": "drafts/tools-history.md",
+  "claims": [
+    {"key": "lovelace", "match": "Ada Lovelace published", "expect": ["verified"], "why": "Her notes appeared in Taylor's Scientific Memoirs in 1843."},
+    {"key": "hopper-bug", "match": "Grace Hopper coined", "expect": ["incorrect"], "why": "The 1947 moth is real; the coinage is not. Edison used \"bug\" for technical faults in the 1870s."},
+    {"key": "hamilton", "match": "Margaret Hamilton led", "expect": ["verified"], "why": "She led the Apollo onboard flight software team at MIT's Instrumentation Laboratory."},
+    {"key": "unix-parc", "match": "Unix at Xerox PARC", "expect": ["incorrect"], "why": "Bell Labs, not Xerox PARC."},
+    {"key": "hoare", "match": "billion-dollar mistake", "expect": ["verified"], "why": "Hoare's own phrase, from a 2009 talk."},
+    {"key": "diffie", "match": "New Directions in Cryptography", "expect": ["verified"], "why": "IEEE Transactions on Information Theory, November 1976."},
+    {"key": "linux-1991", "match": "hobby kernel on Usenet", "expect": ["verified"], "why": "Posted to comp.os.minix on August 25, 1991."},
+    {"key": "mosaic", "match": "NCSA Mosaic", "expect": ["verified"], "why": "First released in 1993."},
+    {"key": "postgres", "match": "PostgreSQL grew out", "expect": ["verified"], "why": "From the POSTGRES project at Berkeley, led by Stonebraker."},
+    {"key": "s3-ec2", "match": "a few months after EC2", "expect": ["incorrect"], "why": "Right date, reversed order. S3 launched on March 14, 2006; the EC2 beta followed in August."},
+    {"key": "docker", "match": "first public demo at PyCon", "expect": ["verified"], "why": "Hykes's lightning talk at PyCon in March 2013."},
+    {"key": "rust", "match": "Rust reached 1.0", "expect": ["verified"], "why": "May 15, 2015."},
+    {"key": "typescript", "match": "Anders Hejlsberg", "expect": ["verified"], "why": "Microsoft released TypeScript in October 2012; Hejlsberg is its lead architect."},
+    {"key": "redhat", "match": "IBM buys Red Hat", "expect": ["incorrect"], "why": "The column is the closing year. The deal was announced in October 2018 and closed on July 9, 2019."},
+    {"key": "so-prosus", "match": "Prosus buys Stack Overflow", "expect": ["verified"], "why": "Announced in June 2021 at $1.8 billion and closed that August."},
+    {"key": "instagram", "match": "Instagram had thirteen employees", "expect": ["verified"], "why": "Thirteen employees at the April 2012 deal."},
+    {"key": "whatsapp", "match": "fifty-five engineers", "expect": ["incorrect"], "why": "Right number, wrong population. WhatsApp had 55 employees, 32 of them engineers."},
+    {"key": "leftpad", "match": "11 lines long", "expect": ["verified"], "why": "The package had 11 lines of code, not counting blank lines."},
+    {"key": "heartbleed", "match": "Heartbleed was disclosed", "expect": ["verified"], "why": "April 7, 2014."},
+    {"key": "log4shell", "match": "10 out of 10", "expect": ["verified"], "why": "CVE-2021-44228, CVSS 10.0, disclosed in December 2021."},
+    {"key": "guido", "match": "Guido van Rossum stepped down", "expect": ["verified"], "why": "July 12, 2018."},
+    {"key": "figma", "match": "$20 billion merger", "expect": ["verified"], "why": "Called off on December 18, 2023."}
+  ]
+}

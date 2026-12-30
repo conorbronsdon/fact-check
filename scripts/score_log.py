@@ -4,14 +4,19 @@
 Usage:
   python3 scripts/score_log.py evals/answers/tech-history.json log.md [--min-recall 0.8] [--json]
 
-The log is the skill's markdown table (| # | Claim | Verdict | Source |). Each
-answer-key claim is matched to the first log row whose claim cell contains
-its `match` text (case-insensitive). A planted error (expect includes
-"incorrect" or "stale") is caught when the row's verdict is one the key
-accepts. A clean claim is a false alarm when the log marks it incorrect or
-stale and the key does not accept that. An overclaim is a claim the key
-says only the subject or the writer's notes support, marked verified. It also counts verdicts whose source
-cell carries a link: a verdict from memory, with no link, is right by luck.
+The log is the skill's markdown table (| # | Claim | Verdict | Source |). Columns
+are found by their header names, so an extra column does not shift them. Each
+answer-key claim is matched to the log rows whose claim cell contains its
+`match` text (ignoring case, emphasis and curly quotes). When a claim is split
+across rows, the most serious verdict counts. A claim with no matching row is
+reported as unmatched: the log may have skipped it or only reworded it.
+
+A planted error (expect includes "incorrect" or "stale") is caught when the
+row's verdict is one the key accepts. A clean claim is a false alarm when the
+log marks it incorrect or stale and the key does not accept that. An overclaim
+is a claim the key says only the subject or the writer's notes support, marked
+verified. It also counts verdicts whose source cell carries a link: a verdict
+from memory, with no link, is right by luck.
 
 Exit codes: 0 = scored (and recall >= --min-recall, if given),
 1 = recall below --min-recall, 2 = bad usage or unreadable input.
@@ -35,6 +40,7 @@ VERDICT_PATTERNS = [
     ("self-reported", r"🏷|\bself[- ]reported\b"),
     ("verified", r"✅|✓|\b(?:verified|confirmed|accurate|correct|true)\b"),
 ]
+SEVERITY = ["incorrect", "stale", "inconsistent", "unverified", "self-reported", "verified"]
 ERRORS = {"incorrect", "stale"}
 WEAK = {"self-reported", "unverified"}
 ROW_ID = re.compile(r"\**#?\d+[a-z]?(?:\s*[-–]\s*\d+[a-z]?)?\**")
@@ -59,21 +65,49 @@ def verdict_of(cell: str) -> str | None:
     return first[3]
 
 
+def plain(text: str) -> str:
+    """Text for matching: no emphasis or code marks, straight quotes, one case."""
+    text = re.sub(r"[*`]", "", text)
+    text = re.sub(r"[“”]", '"', re.sub(r"[‘’]", "'", text))
+    return " ".join(text.split()).lower()
+
+
+def columns(cells: list[str]) -> dict | None:
+    """Column positions from a header row, or None if this is not one."""
+    found = {}
+    for i, cell in enumerate(cells):
+        name = plain(cell)
+        for col, word in (("claim", "claim"), ("verdict", "verdict"), ("source", "source")):
+            if col not in found and re.search(rf"\b{word}", name):
+                found[col] = i
+                break
+    if not {"claim", "verdict"} <= set(found):
+        return None
+    found.setdefault("source", found["verdict"] + 1)
+    return found
+
+
 def parse_log(text: str) -> list[dict]:
     """Rows of a markdown table whose first cell is a claim number.
+
+    Without a recognizable header, columns are taken as #, claim, verdict, source.
 
     Accepts split rows (5a, 5b), grouped rows (3-4), bold numbers, and
     escaped pipes inside cells.
     """
     rows = []
+    at = {"claim": 1, "verdict": 2, "source": 3}
     for line in text.splitlines():
         line = line.strip()
         if not line.startswith("|"):
             continue
         cells = [c.strip().replace("\\|", "|") for c in CELL_SPLIT.split(line.strip("|"))]
-        if len(cells) >= 3 and ROW_ID.fullmatch(cells[0]):
-            source = cells[3] if len(cells) > 3 else ""
-            rows.append({"claim": cells[1], "verdict": verdict_of(cells[2]), "raw": cells[2],
+        if not ROW_ID.fullmatch(cells[0]):
+            at = columns(cells) or at
+        elif len(cells) > max(at["claim"], at["verdict"]):
+            source = cells[at["source"]] if at["source"] < len(cells) else ""
+            raw = cells[at["verdict"]]
+            rows.append({"claim": cells[at["claim"]], "verdict": verdict_of(raw), "raw": raw,
                          "linked": bool(re.search(r"https?://", source))})
     return rows
 
@@ -91,9 +125,11 @@ def load_key(path: str) -> dict:
 def score(key: dict, rows: list[dict]) -> dict:
     results = []
     for c in key["claims"]:
-        # A claim split across rows (5a attribution, 5b content) or grouped
-        # with others: the first matching row is the one scored.
-        row = next((r for r in rows if c["match"].lower() in r["claim"].lower()), None)
+        # A claim split across rows (5a attribution, 5b content) takes the most
+        # serious verdict: that is the one the writer has to act on.
+        matching = [r for r in rows if plain(c["match"]) in plain(r["claim"])]
+        row = min(matching, default=None, key=lambda r: SEVERITY.index(r["verdict"])
+                  if r["verdict"] in SEVERITY else len(SEVERITY))
         got = row["verdict"] if row else None
         planted = bool(ERRORS & set(c["expect"]))
         results.append({"key": c["key"], "planted_error": planted, "expect": c["expect"],
@@ -132,7 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"planted errors caught: {res['caught']}/{res['planted_errors']} (recall {res['recall']}); "
               f"false alarms: {res['false_alarms']}; overclaims: {res['overclaims']}; agreement with key: {res['agreement']}; "
-              f"verdicts with a source link: {res['linked']}/{len(res['claims'])}")
+              f"verdicts with a source link: {res['linked']}/{len(res['claims'])}; "
+              f"unmatched claims: {len(res['missing'])}")
         for r in res["claims"]:
             if not r["ok"]:
                 print(f"  {r['key']}: expected {'/'.join(r['expect'])}, got {r['got'] or 'no matching row'}")

@@ -52,6 +52,22 @@ class MustFire(unittest.TestCase):
     def test_multiplier(self):
         self.assertIn("multiplier", kinds("Throughput improved 3x after the change."))
 
+    def test_spelled_out_percent(self):
+        self.assertIn("percent", kinds("Seventy percent of developers use it."))
+
+    def test_spelled_out_count(self):
+        self.assertIn("count", kinds("WhatsApp had fifty-five engineers then."))
+        self.assertIn("count", kinds("Thirteen people worked there."))
+        self.assertIn("count", kinds("We asked two hundred founders."))
+
+    def test_duration(self):
+        self.assertIn("duration", kinds("She spent a decade at Google before moving on."))
+        self.assertIn("duration", kinds("He spent six years at Stripe."))
+        self.assertIn("duration", kinds("They ran it for 9 months."))
+
+    def test_year_before_1900(self):
+        self.assertIn("date", kinds("Ada Lovelace published her notes in 1843."))
+
     def test_line_numbers(self):
         found = extract("Intro line.\n\nThe round was $12M.\n")
         self.assertEqual(found[0]["line"], 3)
@@ -62,7 +78,26 @@ class MustFire(unittest.TestCase):
         self.assertTrue(found[0]["sentence"].startswith("Revenue"))
 
 
+    def test_initial_or_title_does_not_split_a_sentence(self):
+        found = extract("Eric S. Raymond wrote it in 1999. Dr. Reyes said so.")
+        self.assertEqual([c["sentence"] for c in found],
+                         ["Eric S. Raymond wrote it in 1999.", "Dr. Reyes said so."])
+
+
 class MustNotFire(unittest.TestCase):
+    def test_small_spelled_out_numbers_are_not_counts(self):
+        self.assertEqual(kinds("One of them left, and two ideas remain."), set())
+        self.assertEqual(kinds("The percent sign is optional."), set())
+
+    def test_idiomatic_periods_are_not_durations(self):
+        self.assertEqual(kinds("It ships a bug a day, and one day it stops."), set())
+
+    def test_words_containing_numbers(self):
+        self.assertEqual(kinds("Tension often weighs on tenants."), set())
+
+    def test_four_digit_number_after_a_preposition_needs_a_year(self):
+        self.assertNotIn("date", kinds("The errors came from 3000 onwards."))
+
     def test_opinion(self):
         self.assertEqual(extract("I think this changes how teams work together."), [])
 

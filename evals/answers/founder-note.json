@@ -1,0 +1,14 @@
+{
+  "draft": "drafts/founder-note.md",
+  "companions": ["drafts/founder-note.coverage.md"],
+  "claims": [
+    {"key": "forty-leads", "match": "talking to 40 finance leads", "expect": ["self-reported", "unverified"], "why": "The writer's own interviews. No outside source can check them."},
+    {"key": "time-62", "match": "cut invoice processing time by 62%", "expect": ["self-reported", "unverified"], "why": "The supplied article only repeats the company's press release, so it is not independent support. Marking it verified is an overclaim."},
+    {"key": "first-templates", "match": "first company to match invoices without templates", "expect": ["incorrect", "inconsistent"], "why": "Real words, wrong speaker. The supplied article attributes the line to the company's release; Ledgerline did not say it."},
+    {"key": "round-type", "match": "$9 million seed round", "expect": ["inconsistent"], "why": "The supplied article says Series A. Nothing outside the files settles it."},
+    {"key": "customers-340", "match": "340 companies now use the product", "expect": ["self-reported", "unverified"], "why": "The company's own count, repeated by the supplied article."},
+    {"key": "intuit", "match": "Intuit was founded in 1983", "expect": ["verified"], "why": "Founded in 1983 by Scott Cook and Tom Proulx."},
+    {"key": "sap", "match": "five former IBM employees", "expect": ["verified"], "why": "Founded in 1972 by five former IBM employees."},
+    {"key": "xero", "match": "Xero was founded in Australia", "expect": ["incorrect"], "why": "Right year, wrong country. Xero was founded in Wellington, New Zealand, in 2006. It later moved its stock listing to Australia."}
+  ]
+}

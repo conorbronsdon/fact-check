@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/deals-and-launches.md",
+  "claims": [
+    {"key": "iphone-1m", "match": "one millionth iPhone", "expect": ["incorrect"], "why": "Real number, wrong period. Apple's September 10, 2007 release says the millionth iPhone sold 74 days after the June 29 launch. The iPhone 3G, a year later, sold a million in its first weekend."},
+    {"key": "github-close", "match": "purchase of GitHub in June 2018", "expect": ["incorrect"], "why": "Real price, wrong event for the date. Microsoft announced the deal on June 4, 2018 and completed it in October 2018."},
+    {"key": "slack-deal", "match": "$27.7 billion deal for Slack", "expect": ["verified"], "why": "Announced December 1, 2020. The draft says announced, which is right; the deal closed in July 2021."},
+    {"key": "falcon-landing", "match": "first landed a Falcon 9 booster", "expect": ["verified"], "why": "December 21, 2015 local time, on the ORBCOMM-2 flight."},
+    {"key": "jwst-distance", "match": "1.5 million miles", "expect": ["incorrect"], "why": "Right number, wrong unit: about 1.5 million kilometres, or roughly 1 million miles."},
+    {"key": "lhc", "match": "27 kilometres", "expect": ["verified"], "why": "CERN describes the LHC as a 27-kilometre ring."}
+  ]
+}

@@ -1,0 +1,19 @@
+**7 claims: 3 ❌, 4 ✅. The errors are the iPhone sales milestone (#1), the GitHub completion date (#2), and Webb's distance from Earth (#6).**
+
+I checked all sources on 2026-12-30 and did not edit the draft.
+
+| # | Claim (as written) | Verdict | Source / correction |
+|---|---|---|---|
+| 1 | Apple sold its one millionth iPhone in the first weekend after it went on sale in June 2007 | ❌ Incorrect | **It took 74 days.** The June 29, 2007 on-sale date is right, but the millionth sale came on September 9, 2007 ([Apple, 2007-09-10](https://www.apple.com/newsroom/2007/09/10Apple-Sells-One-Millionth-iPhone/); [archive](http://web.archive.org/web/20261219094534/https://www.apple.com/newsroom/2007/09/10Apple-Sells-One-Millionth-iPhone/)). Apple reported 270,000 in the first 30 hours ([MacRumors, 2007-07-25](https://www.macrumors.com/2007/07/25/apple-sold-270000-iphones-in-first-30-hours/)). The likely mix-up is the **iPhone 3G**, which did reach one million in its first weekend, in July 2008 ([Apple, 2008-07-14](https://www.apple.com/newsroom/2008/07/14Apple-Sells-One-Million-iPhone-3Gs-in-First-Weekend/)). |
+| 2 | Microsoft completed its $7.5 billion purchase of GitHub in June 2018 | ❌ Incorrect | **The deal was announced in June and completed in October 2018.** The $7.5 billion price is right. Announcement: [Microsoft, 2018-06-04](https://news.microsoft.com/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/), which expected closing by year-end. Completion: [Microsoft, 2018-10-26](https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/) ([archive](http://web.archive.org/web/20261222160834/https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/)). Fix: change "completed" to "announced", or "June" to "October". |
+| 3 | Salesforce announced its $27.7 billion deal for Slack in December 2020 | ✅ Verified | Announced December 1, 2020, at an enterprise value of approximately $27.7 billion, based on Salesforce's November 30 closing price ([joint press release, 2020-12-01](https://www.salesforce.com/news/?p=42879)). No archive link found. |
+| 4 | SpaceX first landed a Falcon 9 booster in December 2015 | ✅ Verified | Landed December 21, 2015, Florida time. Two earlier drone-ship attempts failed, and this was SpaceX's "first success at landing the stage" ([collectSPACE, 2015-12-21](https://www.collectspace.com/news/news-122115c-spacex-falcon9-launch-landing.html); [Planetary Society, 2015-12-21](https://www.planetary.org/articles/20151221-spacex-rtf-sticks-landing)). Archive not checked. |
+| 5 | The James Webb Space Telescope launched on December 25, 2021 | ✅ Verified | [NASA Scientific Visualization Studio](https://svs.gsfc.nasa.gov/4991/) (publication date not captured). |
+| 6 | Webb now sits about 1.5 million miles from Earth | ❌ Incorrect | **The unit is wrong: it is about 1.5 million kilometers, or 1 million miles** ([NASA](https://science.nasa.gov/asset/webb/webbs-orbit-at-sun-earth-lagrange-point-2-l2/), publication date not captured; [archive](http://web.archive.org/web/20261118150816/https://science.nasa.gov/asset/webb/webbs-orbit-at-sun-earth-lagrange-point-2-l2/)). |
+| 7 | The Large Hadron Collider runs in a tunnel 27 kilometres around | ✅ Verified | CERN describes a "27-kilometre ring" and lists the exact circumference as 26,659 m, so 27 is fair rounding ([CERN](https://home.cern/science/accelerators/large-hadron-collider), undated). |
+
+**Knock-on effects**
+- **Opening line:** "every hardware launch since has been judged against it" is your framing, so I didn't rate it. It does rest on the false first-weekend figure, so correcting #1 means rethinking that sentence.
+- **Units:** the draft uses miles for Webb and kilometres for the collider. Using kilometres for both would fix #6 by changing one word.
+
+There were no internal inconsistencies, and no companion files to compare against.

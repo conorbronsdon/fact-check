@@ -1,0 +1,20 @@
+**8 claims: 3 ✅, 2 ⚠️, 3 ❌.** The three ❌ are the 300M subscriber figure (#3), Pichai's 15-year tenure (#5), and Sandberg's "a decade at Google" (#7). I could not find Mara Lindqvist or Larchmere Labs anywhere, so the keynote host's bio (#1, #2) is unverified. Please confirm that with her before publishing.
+
+| # | Claim (as written) | Verdict | Source / correction |
+|---|---|---|---|
+| 1 | "Our keynote host is Mara Lindqvist, founder of Larchmere Labs" (line 3) | ⚠️ | Searched the exact phrase "Larchmere Labs," "Mara Lindqvist" with Netflix, and a broader extended search. No result mentions a company by that name or a founder by that name. Several other Mara Lindqvists came up (a Chief Design Officer at Klarheit Berlin, a Helios Energy founder listing, a Lisbon designer, a Copenhagen artist), and none matches. Also unfound: any confirmation that she is this event's keynote host. Checked 2026-12-30. No archive link. |
+| 2 | "Before Larchmere she ran the data platform team at Netflix from 2018 to 2020" (line 3) | ⚠️ | No record of her at Netflix in the search results. Netflix's team pages describe the data platform org but do not name her. Confirm her role and dates with her directly or from her own profile. Checked 2026-12-30. |
+| 3 | "While she was there, she scaled that platform to serve 300 million subscribers" (line 5) | ❌ | Netflix had about 203.7M paid memberships at end of 2020, and its first 200M milestone came in Q4 2020. Subscriber totals grew every year, so no year from 2018 to 2020 reached 300M. Source: Netflix Q4 2020 results, as reported January 2021 (LA Times via PressReader, 2021-01-20; Yahoo Finance "Netflix Tops 200 Million"). I did not open the shareholder letter itself, and I did not retrieve the 2018–2019 totals. The draft gives no platform-only figure, so if that is what's meant, it needs its own source. Correction: remove it or replace it with a sourced, dated figure. |
+| 4 | "Tim Cook spent 13 years at Apple before he took over as CEO in 2011" (line 7) | ✅ | Joined Apple in 1998; became CEO in August 2011, about 13 years later. Source: apple.com leadership page (Apple's own bio, undated; checked 2026-12-30). Employer's page is acceptable for employment dates. |
+| 5 | "Sundar Pichai spent 15 years at Google before becoming its CEO in 2015" (line 7) | ❌ | About 11 years, not 15. He joined Google in 2004 and was named CEO on Aug 10, 2015 (Wikipedia). Correction: "about 11 years." The 2004 start came from search-result summaries of Wikipedia and related pages, which I did not open. Before publishing, confirm it on the Wikipedia article or the congress.gov bio. |
+| 6 | Same sentence: Pichai became CEO "in 2015" | ✅ | Named CEO Aug 10, 2015; formally took the role Oct 24, 2015 when Alphabet was formed (Wikipedia). The year is right. Only the tenure in #5 is wrong. |
+| 7 | "Sheryl Sandberg spent a decade at Google before moving on" (line 7) | ❌ | About six to seven years. She joined Google in 2001 and left for Facebook as COO (announced March 2008). Correction: "six to seven years" or "2001 to 2008." Source: Facebook's March 2008 announcement (about.fb.com/news/2008/03; it says six years at Google). Second route: Harvard Magazine, March 2008, also says six years. Fox Business and Axios say seven. |
+| 8 | "Jeff Dean joined Google in 1999" (line 9) | ✅ | Wikipedia says mid-1999; a Stanford HAI profile gives 1999. No official Google bio turned up. Checked 2026-12-30. |
+
+**Not checked:** "Her talk is about long careers inside one company" describes the talk's content. No outside source can settle it, so check it against the talk outline or your notes. The named examples in lines 7 and 9 are checked above.
+
+**Notes**
+- The extractor flagged 5 sentences. It missed the identity sentence in line 3 and Sandberg's "a decade" (no number in it), so I added those by reading.
+- No companion files were supplied, so Step 2 (consistency) found no conflicts.
+- No archive links were created. Every date above is the date I checked, 2026-12-30 (UTC).
+- I flagged only. The draft is unchanged.

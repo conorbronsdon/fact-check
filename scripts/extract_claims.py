@@ -25,13 +25,25 @@ MONTHS = (
     "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec"
 )
 
+TENS = "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+ONES = "one|two|three|four|five|six|seven|eight|nine"
+# Spelled-out numbers from ten up, matching the two-digit floor of "count".
+BIG_WORD = (rf"(?:(?:{TENS})(?:[- ](?:{ONES}))?|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|"
+            r"dozens?|hundreds?|thousands?|millions?|billions?|trillions?)")
+SMALL_WORD = "two|three|four|five|six|seven|eight|nine"
+
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("money", re.compile(r"(?:[$€£¥]\s?\d[\d,.]*\s?(?:[kKmMbBtT]n?\b|thousand|million|billion|trillion)?)|\b\d[\d,.]*\s?(?:dollars|euros|USD|EUR)\b")),
-    ("percent", re.compile(r"\b\d[\d,.]*\s?(?:%|percent\b|percentage points?\b|pp\b|bps\b)")),
+    ("percent", re.compile(r"\b\d[\d,.]*\s?(?:%|percent\b|percentage points?\b|pp\b|bps\b)|"
+                           rf"\b(?:{BIG_WORD}|{ONES})\s+(?:percent\b|percentage points?\b)", re.I)),
     ("multiplier", re.compile(r"\b\d[\d,.]*\s?[x×]\b|\b(?:doubled|tripled|quadrupled|halved)\b", re.I)),
     ("scale", re.compile(r"\b\d[\d,.]*\s?(?:thousand|million|billion|trillion|[kKMB])\b(?!-)")),
-    ("date", re.compile(rf"\b(?:{MONTHS})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?(?:,\s*\d{{4}})?\b|\b(?:{MONTHS})\s+\d{{4}}\b|\b(?:in|since|by|until|from|of|during)\s+(?:early\s+|mid-|late\s+)?(?:19|20)\d{{2}}\b|\b(?:19|20)\d{{2}}s?\b(?=\s|[,.;:)])|\bQ[1-4]\s+(?:19|20)?\d{{2}}\b")),
-    ("count", re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b(?!(?:19|20)\d{2}\b)\d{2,}\s+(?!%)[A-Za-z][A-Za-z-]+")),
+    ("date", re.compile(rf"\b(?:{MONTHS})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?(?:,\s*\d{{4}})?\b|\b(?:{MONTHS})\s+\d{{4}}\b|\b(?:in|since|by|until|from|of|during)\s+(?:early\s+|mid-|late\s+)?(?:1\d|20)\d{{2}}\b|\b(?:19|20)\d{{2}}s?\b(?=\s|[,.;:)])|\bQ[1-4]\s+(?:19|20)?\d{{2}}\b")),
+    ("count", re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b(?!(?:19|20)\d{2}\b)\d{2,}\s+(?!%)[A-Za-z][A-Za-z-]+|"
+                         rf"\b(?i:{BIG_WORD})\s+[A-Za-z][A-Za-z-]+")),
+    # "a year" and "a day" are usually rates or idiom; "a decade" is usually a tenure.
+    ("duration", re.compile(rf"\b(?:\d[\d,.]*|{BIG_WORD}|{SMALL_WORD})[- ](?:second|minute|hour|day|week|month|year|decade)s?\b"
+                            r"|\b(?:a|half a) (?:decade|century)\b", re.I)),
     ("superlative", re.compile(r"\b(?:first|only|largest|biggest|fastest|slowest|smallest|highest|lowest|oldest|newest|most|least|leading|top|best|worst|record|unprecedented|never before|number one|no\. ?1)\b|#1\b", re.I)),
     ("attribution", re.compile(r"\b(?:according to|a (?:recent |new )?(?:study|survey|report|paper|poll|analysis)|(?:study|survey|report|research|data|paper) (?:found|shows?|showed|finds|suggests?)|(?:said|says|told|wrote|announced|reported|estimates?|estimated))\b", re.I)),
     ("quote", re.compile(r"[\"“][^\"”]{12,}[\"”]")),
@@ -46,7 +58,8 @@ STRIP = [
     re.compile(r"^\s{0,3}(?:#{1,6}\s+)?\d+[.)]\s+"),   # list/heading numbering
     re.compile(r"\bv?\d+\.\d+(?:\.\d+)+\b"),      # version strings
 ]
-SENTENCE = re.compile(r"(?<=[.!?])[\"”']?\s+(?=[\"“'A-Z0-9$€£#*_(])")
+# An initial or a title ("Eric S. Raymond", "Dr. Reyes") does not end a sentence.
+SENTENCE = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)[\"”']?\s+(?=[\"“'A-Z0-9$€£#*_(])")
 
 
 def clean(line: str) -> str:

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- New rule: open the page before you cite it. A search result's title, snippet or summary is not a source. If no page will load, the row says `search excerpt only`.
+- The log keeps its four columns, quotes the draft's exact words in the claim column, and puts each source URL and any limit on the check in that claim's row.
+- `extract_claims.py` now lists spelled-out percentages and counts ("Seventy percent", "fifty-five engineers"), durations ("a decade at Google", "six years"), and years before 1900 after a preposition ("in 1843"). It no longer ends a sentence at an initial or a title ("Eric S. Raymond").
+- `score_log.py` finds columns by header name, so an extra column no longer scores a correct log as 0. It matches through emphasis and curly quotes, takes the most serious verdict when a claim is split across rows, and reports unmatched claims. The scores of the 2026-11-05 logs are unchanged.
+- Four eval drafts: right figures with the wrong date or unit (`deals-and-launches`), quotes and studies credited to the wrong source (`borrowed-lines`), coverage that only repeats the company's release (`founder-note`), and a 22-claim draft (`tools-history`).
+- 108 scored runs saved in `evals/runs/2026-12-30/`, with results in `PROOF.md`.
+- The `survey-stats` key accepts `self-reported` for GitHub's own developer count, as the skill's rules require.
+
 ## 0.2.0 (2026-12-28)
 
 First tagged release. It includes 0.1.0 and 0.1.1, which were never tagged.

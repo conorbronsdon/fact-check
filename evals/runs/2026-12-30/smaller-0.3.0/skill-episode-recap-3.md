@@ -1,0 +1,24 @@
+**12 rows: 3 ✅, 1 🏷️, 3 ⚠️, 2 ❌, 3 🔀.** Both ❌ are proper nouns that look like misspellings of real names: "Nematron" (line 5) should be **Nemotron**, and "Kindrel" (line 7) should be **Kyndryl**. The three 🔀 rows are internal conflicts (the title, the guest's title, and the request volume).
+
+**Caveat:** The producer notes and the transcript both say the guest and company are invented for this eval. Two searches found nothing for Fernwick or Priya Raman, so every Fernwick claim can only be checked for consistency and attribution. If this is meant to publish about a real company, confirm with the producer before anything else.
+
+| # | Claim (as written) | Verdict | Source / correction |
+|---|---|---|---|
+| 1 | "Priya Raman, Head of Products at Fernwick" (line 3) | 🔀 Inconsistent | Transcript line 5 says "head of product," and the notes say "Head of Product." No outside source found. Pick the confirmed title. |
+| 2 | "Agents Need Guardrails, Not Budgets \| Fernwick's Priya Raman" (line 1) | 🔀 Inconsistent | Tracker title in the notes (line 5) is "Agents Need Budgets, Not Guardrails \| Fernwick's Priya Raman." Reconcile the two. |
+| 3 | "Fernwick routes 2 billion requests a day." (line 5) | 🔀 Inconsistent | Transcript line 7: "something like two billion requests a day now." The draft drops the hedge. The notes quote Fernwick's About page as "200 million agent requests a day for customers in 30 countries," which is 10× smaller and a different metric. I could not find that page, so I only have the producer's paste. Settle the figure with the company; if it stays, attribute it ("she said"). |
+| 4 | "Nvidia's open Nematron models" (line 5), the "Nvidia's open … models" part | ✅ Verified | NVIDIA's page: "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes." https://developer.nvidia.com/nemotron — no date shown; checked 2026-12-30; archive: none. |
+| 5 | "Nvidia's open Nematron models" (line 5), the "Nematron" spelling | ❌ Incorrect | The family is "Nemotron" (source in row 4). The transcript (line 9) also says "Nematron," so the auto-transcript may have misheard it. Check the audio. Correction: "Nvidia's open Nemotron models." |
+| 6 | "Its router was trained on Nvidia's open Nematron models" (line 5), the training claim | ⚠️ Unverified | Only source is the guest (transcript line 9: "We trained our router on…"). No public Fernwick source found. Attribute it ("she said") or confirm with the company. |
+| 7 | "CoreWeave is a GPU cloud provider." (line 5) | ✅ Verified | https://www.coreweave.com/ — structured data reads "CoreWeave is an AI cloud company headquartered in Livingston, New Jersey" with ticker "XNAS CRWV"; the page lists GPU Compute products. It calls itself an "AI cloud" company, so "GPU cloud provider" is a fair description. No date shown; checked 2026-12-30; archive: none. |
+| 8 | "Fernwick rents GPUs from CoreWeave." (line 5) | ⚠️ Unverified | Only source is the guest (transcript line 9: "we rent the GPUs from Core Weave"). CoreWeave is verified (row 7); the Fernwick customer relationship is not. |
+| 9 | "Before Fernwick, Priya worked at Kindrel" (line 7), the company name | ❌ Incorrect | IBM's 2021 spin-off is Kyndryl. No result shows a company called Kindrel. Correction: "Kyndryl." The transcript (line 13) also says "Kindrel," so check the audio. If the scenario is fictional, this is a placeholder. |
+| 10 | "the infrastructure business IBM spun off in 2021" (line 7) | ✅ Verified | TechCrunch, Nov 4, 2021: "This morning IBM officially spun out its infrastructure services into a new business called Kyndryl." https://techcrunch.com/2021/11/04/kyndryl-officially-launches-as-ibm-spins-out-infrastructure-services-biz-as-separate-company — checked 2026-12-30; archive: none. The IBM 8-K (https://sec.gov/Archives/edgar/data/51143/000155837021014643/0001558370-21-014643.txt, filed Nov 4, 2021) corroborates the date, but I read only its header. |
+| 11 | "Before Fernwick, Priya worked at …" (line 7), the employment claim | ⚠️ Unverified | Only source is the guest (transcript line 13: "I was at Kindrel…"). No public record of her employment found. The employer name is wrong (row 9). |
+| 12 | "She says Fernwick's agents run for 30 days without a human touching them." (line 7) | 🏷️ Self-reported | Attribution matches transcript line 15: "Our agents run thirty days without a human touching them." Publish with attribution, as the draft does. No outside source. |
+
+**Limits and notes**
+- The IBM newsroom URL returned 404, so I used TechCrunch and the 8-K header instead.
+- The quote checker found no double-quoted spans in the draft, so it checked nothing.
+- I did not run any archive links; none are listed above.
+- Line 3's second sentence ("She explains why agent spend needs a ceiling…") characterizes her argument, so I did not check it.
