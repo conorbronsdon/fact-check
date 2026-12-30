@@ -1,0 +1,14 @@
+**4 claims: 1 ✅, 1 🏷️, 2 ❌. Both ❌ are in the opening paragraph and the Gartner line: the Stack Overflow figure (#1) and the Gartner "fail" claim (#3).** The first claim also has a stale "now."
+
+| # | Claim (as written) | Verdict | Source / correction |
+|---|---|---|---|
+| 1 | "Seventy percent of developers now use AI tools: that was the headline of Stack Overflow's 2023 Developer Survey." (line 3) | ❌ + 🕰️ | The 2023 survey counted "using or planning to use," not current use. The 2023 page says: "70% of all respondents are using or are planning to use AI tools in their development process this year." Secondary coverage of that page reports 44% using now and 26% planning (I did not check that split on the page). Correction: "70% of developers were using or planning to use AI tools in Stack Overflow's 2023 survey." For "now," the newer figure is 84% using or planning to use, per the 2025 survey's AI page: "84% of respondents are using or planning to use AI tools in their development process." The "headline" wording is not checked. Sources: survey.stackoverflow.co/2023/ (no date on page; survey ran May 2023) and survey.stackoverflow.co/2025/ai (no date on page; 2025 edition). Checked 2026-12-30. No archive link. |
+| 2 | "A year later, in the 2024 survey, 76% of respondents said they were using or planning to use AI tools in their development process." (line 3) | ✅ | survey.stackoverflow.co/2024/ai: "76% of all respondents are using or are planning to use AI tools in their development process this year, an increase from last year (70%)." Checked 2026-12-30. The sentence is dated to 2024, so it is not presented as current. |
+| 3 | "Gartner found that 40% of agentic AI projects fail." (line 5) | ❌ | This is a forecast, not a finding. Gartner's press release of June 25, 2025 is titled "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027." Gartner's own page returned 403 to my fetch, so the title comes from search results. SCMP, The Star, SD Times, and RCR Wireless report the same "canceled" wording. Correction: "Gartner predicts that over 40% of agentic AI projects will be canceled by the end of 2027." Checked 2026-12-30. No archive link. |
+| 4 | "GitHub passed 100 million developers on its platform in January 2023." (line 5) | 🏷️ | GitHub's blog post "100 million developers and counting," dated January 25, 2023 (github.blog/2023-01-25-100-million-developers-and-counting/). It is the company's own metric, so attribute it ("GitHub said…"). TechCrunch reported the same figure on January 26, 2023. Checked 2026-12-30. No archive link. |
+
+Notes:
+- The extractor found 4 candidates. I read the draft for other checkable claims and found none beyond these.
+- The draft contains no quotes, so I did not run the quote checker.
+- There are no companion files, so the Step 2 consistency check found nothing.
+- I did not edit the draft.

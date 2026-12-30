@@ -7,7 +7,7 @@ metadata:
   author: Conor Bronsdon
   repository: https://github.com/conorbronsdon/fact-check
   tags: writing editing fact-checking verification publishing
-  version: "0.2.0"
+  version: "0.3.0"
   agentskills_spec: "1.0"
 ---
 
@@ -52,7 +52,7 @@ Rules:
 - **A number and its population are one claim.** "84% of developers use AI tools" is wrong if the survey said 84% "use or plan to use," or asked only professional developers, or only its own readers. Write down who was counted, when, and what exactly was measured, then check all of it.
 - **A quote is two claims.** That the person said it (attribution) and that what they said is true (content). Check them separately. A true quote of a false statement is still a false statement in your draft when the draft uses it as support. It is fine to publish only if the draft also says the statement is wrong or disputed.
 - **Do not merge a claim across artifacts.** If the same claim appears in a blog post and in an email that was already sent, list both. Only one of them can still be fixed.
-- **Number the claims.** The numbers carry through to the log.
+- **Number the claims, in the draft's own words.** Copy the wording exactly so the writer can search the draft for it. The numbers and wording carry through to the log.
 
 ## Step 2: Check internal consistency (no web needed)
 
@@ -69,6 +69,8 @@ Where to look, in order:
 3. Anything else, labeled as secondary.
 
 Do not cite an article that restates a number without linking the original. Authors often cite older data that has since been updated, or quote a summary that rounds or misstates the source.
+
+**Open the page before you cite it.** A search result (its title, its snippet, or your search tool's summary) tells you where to look. It is not a source: it can drop the date, the population, or the sentence that changes the meaning. For every verdict that rests on a web source, ✅ rows included, fetch at least one cited page and find the passage that settles the claim. If a page won't load, try another source. If none will, write `search excerpt only` in that row.
 
 **Before you search, write down what would refute the claim.** "If the survey's question wording includes 'plan to use,' the claim is wrong." Deciding the test first stops you from accepting the first page that roughly agrees. For Tier A claims, and for any claim you are about to mark ❌, confirm the result by a second route: a different source or a different method (the filing itself after a news report; a dated news report or a third-party record after the person's own profile, which on its own is only 🏷️ self-reported).
 
@@ -94,6 +96,7 @@ It reports `verbatim` for one bounded character match after collapsing whitespac
 **Not evidence, ever:**
 
 - What you or another model remembers. Training data is not a source; look it up.
+- A search snippet or a search tool's summary. Open the page.
 - Not finding anything. Absence of a refutation is ⚠️, not ✅.
 - Reasoning by analogy ("other companies that size usually...").
 - Another AI's output, a chatbot answer, or an AI-generated summary page, unless it links a primary source you then open.
@@ -118,6 +121,8 @@ Your job is to REFUTE this claim. Find the source that shows it is wrong,
 stale, or unsupported. Only if you cannot refute it, report the primary
 source that supports it. Check the number together with its context: who
 was counted, when, and what exactly was measured.
+Open the page you cite and find the passage that settles the claim. If no
+page will load, add "search excerpt only" to the reason.
 Not evidence: the draft, the writer's notes, your own memory, another AI's
 answer, a page that doesn't link its source, or failing to find anything.
 (Exception: for a quote's attribution, the recording or full transcript is
@@ -156,6 +161,8 @@ Then the table:
 
 Rules for the log:
 
+- **Keep these four columns, and quote the draft exactly in the claim column.** Put your explanation in the last column. If you split one sentence into two rows, quote it in both and say which part each row checks.
+- **Put each source's URL in its own row,** with any limit on that check (`search excerpt only`, `source not publicly accessible`). The writer reads the row, not a note under the table.
 - **Flag, never fix.** Do not edit the draft. The writer may have a source you could not find, or may be making a deliberate point.
 - **Make every fix one step.** A ❌ carries the correct figure and its source. A ⚠️ says what you searched.
 - **Date every source.** Publication date, date checked, and an archive link where you have one.

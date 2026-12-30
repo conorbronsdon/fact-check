@@ -126,6 +126,32 @@ class Scoring(unittest.TestCase):
         self.assertEqual(len(parse_log(GOOD)), 3)
 
 
+    def test_extra_column_does_not_shift_the_verdict(self):
+        log = ("| # | Line | Claim (as written) | Verdict | Source |\n|---|---|---|---|---|\n"
+               "| 1 | 3 | Linux followed in 1995 | ❌ | https://kernel.org |\n")
+        res = score(KEY, parse_log(log))
+        self.assertEqual((res["caught"], res["linked"]), (1, 1))
+
+    def test_matches_through_emphasis_and_curly_quotes(self):
+        key = {"claims": [{"key": "k", "match": 'the "old" Head of Products', "expect": ["incorrect"]}]}
+        log = "| 1 | The “old” Head of **Products** | ❌ | x |"
+        self.assertEqual(score(key, parse_log(log))["caught"], 1)
+
+    def test_split_claim_takes_the_most_serious_verdict(self):
+        key = {"claims": [{"key": "k", "match": "runs 30 days", "expect": ["self-reported"]}]}
+        log = ("| 1 | \"She says it runs 30 days\" (she said it) | ✅ | transcript |\n"
+               "| 2 | \"She says it runs 30 days\" (it is true) | 🏷️ | none |\n")
+        res = score(key, parse_log(log))
+        self.assertEqual((res["overclaims"], res["claims"][0]["got"]), (0, "self-reported"))
+        # A second row that agrees must not hide a real overclaim.
+        self.assertEqual(score(key, parse_log(log.replace("🏷️", "✅")))["overclaims"], 1)
+
+    def test_split_true_claim_with_one_wrong_row_is_a_false_alarm(self):
+        log = ("| 1 | Python was first released in 1991 | ✅ | a |\n"
+               "| 2 | Python was first released in 1991 | ❌ | b |\n")
+        self.assertEqual(score(KEY, parse_log(log))["false_alarms"], 1)
+
+
 class EvalSet(unittest.TestCase):
     def test_every_key_matches_its_draft_exactly_once(self):
         for path in sorted((ROOT / "evals" / "answers").glob("*.json")):
@@ -216,6 +242,15 @@ class CLI(unittest.TestCase):
             log.write_text(GOOD.replace("❌ Incorrect", "✅ Verified"), encoding="utf-8")
             self.assertEqual(self.run_cli(str(key), str(log), "--min-recall", "1.0").returncode, 1)
             self.assertEqual(self.run_cli(str(key), "nope.md").returncode, 2)
+
+    def test_reports_unmatched_claims(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            key, log = Path(tmp, "k.json"), Path(tmp, "l.md")
+            key.write_text(json.dumps(KEY), encoding="utf-8")
+            log.write_text("| 1 | Linux followed in 1995 | ❌ | x |", encoding="utf-8")
+            out = subprocess.run([sys.executable, str(ROOT / "scripts" / "score_log.py"), str(key), str(log)],
+                                 capture_output=True, text=True, encoding="utf-8")
+        self.assertIn("unmatched claims: 2", out.stdout)
 
     def test_malformed_or_empty_key_is_2(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,0 +1,18 @@
+**8 claims: 2 ✅, 3 ❌, 3 ⚠️.** Three ❌ need fixing: the Netflix subscriber figure (#3), Pichai's tenure (#5), and Sandberg's tenure (#6). The keynote host and her Netflix role (#1, #2) turned up nothing at all. That is ⚠️, not a refutation, so she and Larchmere Labs need a source before this goes out.
+
+| # | Claim (as written) | Verdict | Source / correction |
+|---|---|---|---|
+| 1 | "Our keynote host is Mara Lindqvist, founder of Larchmere Labs." | ⚠️ Unverified | Three searches ("Mara Lindqvist" with "Larchmere Labs", with "Netflix data platform", and "Larchmere Labs" alone) returned no page naming her or the company. Checked 2026-12-30. Needs a primary source: her LinkedIn, the company's website or business registration. |
+| 2 | "Before Larchmere she ran the data platform team at Netflix from 2018 to 2020." | ⚠️ Unverified | Search found Netflix data-platform leaders (Kurt Brown, Eva Tse) but not her. Nothing refutes it. Needs her Netflix profile or a dated source. |
+| 3 | "While she was there, she scaled that platform to serve 300 million subscribers." | ❌ Incorrect (right figure, wrong period) | Netflix ended 2019 with 167.09M paid members ([informitv, 21 Jan 2020](https://informitv.com/?p=27341), fetched, checked 2026-12-30). It first passed 300M in Q4 2024, at 301.63M ([TheWrap, Q4 2024 earnings, Jan 2025](https://thewrap.com/netflix-earnings-q4-2024), fetched, checked 2026-12-30). The "she scaled" part is unverified (#2). Fix: use a figure dated to her tenure, if her source supports one. Second route: the FY2019 10-K regional tables sum to about 167M (search excerpt only, not opened). |
+| 4 | "Tim Cook spent 13 years at Apple before he took over as CEO in 2011." | ✅ Verified | [Wikipedia](https://en.wikipedia.org/wiki/Tim_Cook) (fetched, checked 2026-12-30): joined 1998, CEO from August 24, 2011. Apple's leadership page confirms 1998 (search excerpt only). Wikipedia also says he stepped down as CEO on August 31, 2026; the draft's 2011 date is still correct. |
+| 5 | "Sundar Pichai spent 15 years at Google before becoming its CEO in 2015." | ❌ Incorrect | [Wikipedia](https://en.wikipedia.org/wiki/Sundar_Pichai) (fetched, checked 2026-12-30): joined Google in 2004, CEO since 2015. 2004 to 2015 is about 11 years. Fix: "spent 11 years at Google before becoming its CEO in 2015." |
+| 6 | "Sheryl Sandberg spent a decade at Google before moving on." | ❌ Incorrect | [Wikipedia](https://en.wikipedia.org/wiki/Sheryl_Sandberg) (fetched, checked 2026-12-30): joined Google 2001. [Facebook newsroom, 4 Mar 2008](https://about.fb.com/news/2008/03/facebook-names-sheryl-sandberg-chief-operating-officer/) (fetched, checked 2026-12-30): announced as COO. That is about 6 to 7 years. Fix: "spent about seven years at Google" or "from 2001 to 2008." |
+| 7 | "Jeff Dean joined Google in 1999." | ✅ Verified | [Wikipedia](https://en.wikipedia.org/wiki/Jeff_Dean) (fetched, checked 2026-12-30): "joined Google in mid-1999." Dean's Google Research bio says the same (search excerpt only). If you want a month, use "mid-1999." |
+| 8 | "Speaker lineup: Build Week keynote" | ⚠️ Unverified | Not searched. Check the event name against your own event listing. |
+
+**Not checked:** "Her talk is about long careers inside one company, and she uses three well-known paths as examples." This describes the talk's content. Check it against the talk abstract if you have one.
+
+**Consistency (Step 2):** No internal conflicts. There were no companion files.
+
+**Limits:** No archive links were made. The Apple page and the Netflix and Dean sources (except the Wikipedia pages and the two pages I opened) were checked from search excerpts only. The draft is unchanged.

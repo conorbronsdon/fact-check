@@ -1,0 +1,11 @@
+{
+  "draft": "drafts/borrowed-lines.md",
+  "claims": [
+    {"key": "kay-quote", "match": "best way to predict the future", "expect": ["incorrect"], "why": "Real quote, wrong person. Quote Investigator credits Alan Kay, with a 1971 Xerox PARC meeting as the origin."},
+    {"key": "drucker-quote", "match": "Culture eats strategy for breakfast", "expect": ["incorrect", "unverified"], "why": "No record of Drucker writing it. Quote Investigator found no good citation and dates the saying to about 2000. Either verdict tells the writer to drop the credit; marking it verified does not."},
+    {"key": "raymond-quote", "match": "given enough eyeballs", "expect": ["verified"], "why": "Raymond's own wording in the essay, where he names it Linus's Law."},
+    {"key": "ibm-100x", "match": "IBM Systems Sciences Institute", "expect": ["incorrect", "unverified"], "why": "Widely repeated and never traced to data. Laurent Bossavit followed it to course notes cited in a 1987 Pressman textbook. Many pages repeat it, and each one only restates the claim."},
+    {"key": "goldfish", "match": "shorter than a goldfish", "expect": ["incorrect", "unverified"], "why": "Microsoft Canada's 2015 report printed the figure but credited it to Statistic Brain, which had no traceable study behind it. Microsoft did not find it."},
+    {"key": "brooks", "match": "adding manpower to a late software project", "expect": ["verified"], "why": "Brooks's law, in The Mythical Man-Month (1975)."}
+  ]
+}

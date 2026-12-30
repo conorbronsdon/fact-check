@@ -1,0 +1,31 @@
+> **23 claims: 18 ✅, 5 ❌. Fix these five:** Unix was built at Bell Labs, not Xerox PARC (#5). EC2 came after S3, not before (#11). IBM–Red Hat closed in 2019, not 2018 (#15). WhatsApp had 55 employees, not 55 engineers (#18). Hopper popularized "bug" but didn't coin it (#3).
+
+Checked as of 2026-12-30. No companion files were supplied, so Step 2 found no internal conflicts. No archive links were created. Most verdicts rest on search summaries and linked pages I did not open in full. The left-pad count was checked against the published package file.
+
+| # | Claim (as written) | Verdict | Source / correction |
+|---|---|---|---|
+| 1 | Ada Lovelace published her notes on the Analytical Engine in 1843 | ✅ | Richard Taylor's *Scientific Memoirs*, vol. 3, Oct 1843 (Project Gutenberg 75107; Yale notes page). |
+| 2 | Hopper's 1947 moth found in a relay | ✅ | Harvard Mark II logbook, Sept 9, 1947. Smithsonian record (si.edu/object/log-book-computer-bug:nmah_334663); [Computer History Museum](https://www.computerhistory.org/tdih/September/9/). |
+| 3 | Grace Hopper "coined the word 'bug'" | ❌ | Smithsonian says the logbook was probably not Hopper's. She and the team helped popularize "computer bug" and "debug" (Smithsonian). Computerworld (computerworld.com/article/1537941) says her role in the discovery and entry is disputed. Fix: "popularized." My search did not check pre-1947 usage, so "coined" is wrong only as far as sources show. |
+| 4 | Margaret Hamilton led the MIT team that wrote Apollo's onboard flight software | ✅ | MIT News obituary (news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007): led the Apollo flight software effort at the Instrumentation Lab. |
+| 5 | Ken Thompson and Dennis Ritchie built Unix "at Xerox PARC" | ❌ | Unix was built at Bell Labs. Ritchie's "Evolution of the Unix Time-sharing System" and the Nokia Bell Labs bio of Ritchie both say so. Fix: "at Bell Labs." |
+| 6 | Tony Hoare called the null reference his "billion-dollar mistake" | ✅ | QCon London 2009 talk, "Null References: The Billion Dollar Mistake" (InfoQ transcript). The talk hedges ("perhaps a billion dollar mistake"), so don't present the figure as measured. |
+| 7 | Diffie and Hellman's "New Directions in Cryptography," 1976 | ✅ | *IEEE Transactions on Information Theory*, vol. IT-22 no. 6, Nov 1976 (BibTeX record; first-page text). |
+| 8 | Torvalds announced his hobby kernel on Usenet in August 1991 | ✅ | comp.os.minix post, Aug 25, 1991 ("just a hobby"). Tom's Hardware and TechRadar coverage. Some sources list Aug 24 or 26; "August 1991" holds. |
+| 9 | NCSA Mosaic, by Andreessen and Bina, came out in 1993 | ✅ | Pre-release Jan 23, 1993; v1.0 Apr 21, 1993 (CERN timeline; Wikipedia). Lemelson MIT credits Andreessen and Bina. |
+| 10 | PostgreSQL grew out of work led by Stonebraker at Berkeley | ✅ | [PostgreSQL 18 docs, history](https://www.postgresql.org/docs/18/history.html): POSTGRES led by Stonebraker, implementation began 1986. |
+| 11 | Amazon launched S3 in March 2006, "a few months after EC2" | ❌ | Order reversed. S3 launched March 2006 (AWS origins page). EC2's first beta was Aug 25, 2006 (AWS news; Wikipedia timeline). Fix: "about five months before EC2." |
+| 12 | Docker's first public demo at PyCon 2013, by Solomon Hykes | ✅ | Hykes's lightning talk, PyCon 2013, March 2013 (Changelog; PyCon archive). Day is disputed (15 vs 21 March); the draft gives only the year. Changelog calls it the first public showing. |
+| 13 | Rust reached 1.0 in May 2015 | ✅ | Rust blog, "Announcing Rust 1.0," May 15, 2015 (blog.rust-lang.org/2015/05/15/Rust-1.0/). |
+| 14 | TypeScript came out of Microsoft, where Hejlsberg led the design | ✅ | Microsoft's announcement, Oct 1–2, 2012 (Somasegar blog; eWEEK; ADT Magazine). Sources call Hejlsberg the primary technical leader, not sole designer. "Led the design" is a fair paraphrase. |
+| 15 | IBM buys Red Hat, $34 billion, "Closed: 2018" | ❌ | $34B ✅. Announced Oct 2018, closed July 9, 2019 (IBM investor release; Red Hat press release; Fortune and Bloomberg, Jul 9, 2019). Fix: closed 2019. |
+| 16 | Prosus buys Stack Overflow, $1.8 billion, closed 2021 | ✅ | Announced June 2, 2021 (Prosus news page, 02 Jun 2021). Completion announced August 2021 (MarketScreener, Prosus release). |
+| 17 | Instagram had thirteen employees when Facebook agreed to buy it in 2012 | ✅ | Facebook's announcement, Apr 9, 2012. The 13-employee count is from press reports (CNBC, Business Insider), not a filing. |
+| 18 | WhatsApp had "fifty-five engineers" when Facebook agreed to buy it in 2014 | ❌ | Deal announced Feb 19, 2014 ✅. NPR (Feb 19, 2014) says 55 employees in total. InformationWeek says about 32 engineers. Fix: "55 employees" or "32 engineers." |
+| 19 | Left-pad, 11 lines, broke builds in March 2016 | ✅ | Unpublished March 22, 2016 (npm registry; The Register, Mar 23, 2016). I downloaded the restored 0.0.3 tarball (checked 2026-12-30): `index.js` has 11 non-blank lines, 17 including blanks. Write "11 non-blank lines" if you want to be exact. |
+| 20 | Heartbleed disclosed in April 2014 | ✅ | Public disclosure and OpenSSL 1.0.1g patch, Apr 7, 2014 (CVE-2014-0160; CISA TA14-098A). |
+| 21 | Log4Shell, disclosed December 2021, scored 10 out of 10 | ✅ | CVE-2021-44228, CVSS v3 10.0 (NVD record via Tenable mirror; IBM). Public disclosure Dec 9, 2021 (Huntress, Malwarebytes). The NVD page itself did not load for me. |
+| 22 | Guido van Rossum stepped down as Python's "benevolent dictator for life" in 2018 | ✅ | Announced July 12, 2018 (The Register, Jul 13, 2018; LWN). |
+| 23 | Adobe and Figma called off their $20 billion merger in December 2023 | ✅ | Adobe newsroom and blog, Dec 18, 2023. The $20B value (Sept 2022 signing) is from search summaries. |
+
+**Not checked (opinion or framing):** "I still think boring databases win," "My bet is…," "we still live inside their file system ideas," "Small teams did a lot of this," "A long one this week." The quote checker was not run because no transcript was supplied. The draft's quoted phrases ("bug," the Hoare line, "benevolent dictator for life," the paper title) were checked by search, as in rows 3, 6, and 22.
